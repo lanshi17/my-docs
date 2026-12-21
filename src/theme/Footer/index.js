@@ -145,6 +145,24 @@ export default function Footer() {
                     AutomatedPubMed 使用指南
                   </Link>
                 </li>
+                <li>
+                  <Link className="footer__link-item" to="/projects/lit-acquisition/">
+                    lit-acquisition overview
+                  </Link>
+                </li>
+                <li>
+                  <Link className="footer__link-item" to="/projects/lit-acquisition/usage/">
+                    lit-acquisition usage guide
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    className="footer__link-item"
+                    href="https://pypi.org/project/lit-acquisition/"
+                  >
+                    lit-acquisition on PyPI
+                  </Link>
+                </li>
               </ul>
             </div>
             <div className="footer__col">

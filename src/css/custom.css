@@ -685,12 +685,26 @@ a:hover {
   letter-spacing: 0.2px;
 }
 
+.docsHome__section + .docsHome__section {
+  margin-top: 40px;
+}
+
 .docsHome__sectionHeader {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
   margin-bottom: 16px;
+}
+
+.docsHome__sectionActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.projectRow + .projectRow {
+  margin-top: 16px;
 }
 
 .docsHome__sectionHeader h2 {

@@ -13,9 +13,8 @@ export default function Home() {
             <h1>Documentation for lanshi.dev projects</h1>
             <p className="docsHome__lead">
               Versioned guides and references for tools shipped under
-              lanshi.dev. Start with EvalKit, the reproducible AI evaluation
-              framework, Notification Hub, the unified notification gateway, or
-              AutomatedPubMed, entitlement-aware PubMed PDF retrieval.
+              lanshi.dev: EvalKit, lit-acquisition, Notification Hub, and
+              AutomatedPubMed.
             </p>
           </div>
         </header>
@@ -26,12 +25,32 @@ export default function Home() {
         >
           <div className="docsHome__sectionHeader">
             <h2 id="projects-heading">Projects</h2>
-            <Link
-              className="pill pill--outline"
-              href="https://github.com/lanshi17/EvalKit"
-            >
-              Repository
-            </Link>
+            <div className="docsHome__sectionActions">
+              <Link
+                className="pill pill--outline"
+                href="https://github.com/lanshi17/EvalKit"
+              >
+                EvalKit repo
+              </Link>
+              <Link
+                className="pill pill--outline"
+                href="https://github.com/lanshi17/lit-acquisition"
+              >
+                lit-acquisition repo
+              </Link>
+              <Link
+                className="pill pill--outline"
+                href="https://github.com/lanshi17/my_vps_infra"
+              >
+                Notification Hub repo
+              </Link>
+              <Link
+                className="pill pill--outline"
+                href="https://github.com/lanshi17/AutomatedPubMed"
+              >
+                AutomatedPubMed repo
+              </Link>
+            </div>
           </div>
 
           <article className="projectRow">
@@ -116,6 +135,35 @@ export default function Home() {
               Open docs
             </Link>
           </article>
+
+          <article className="projectRow">
+            <div className="projectRow__mark" aria-hidden="true">
+              <img src="/img/mark.png" alt="" width="48" height="48" />
+            </div>
+            <div className="projectRow__body">
+              <h3>lit-acquisition</h3>
+              <p>
+                Multilingual biomedical literature acquisition across 18+
+                providers, with citation-graph traversal and an optional HTTP
+                service.
+              </p>
+              <div className="projectRow__links">
+                <Link to="/projects/lit-acquisition/usage/">Usage guide</Link>
+                <Link href="https://pypi.org/project/lit-acquisition/">
+                  PyPI
+                </Link>
+                <Link href="https://github.com/lanshi17/lit-acquisition/blob/master/README.md">
+                  README
+                </Link>
+                <Link href="https://github.com/lanshi17/lit-acquisition/blob/master/server/README.md">
+                  HTTP service
+                </Link>
+              </div>
+            </div>
+            <Link className="pill pill--dark" to="/projects/lit-acquisition/">
+              Open docs
+            </Link>
+          </article>
         </section>
 
         <section className="docsHome__section" aria-labelledby="quick-access-heading">
@@ -123,33 +171,19 @@ export default function Home() {
             <h2 id="quick-access-heading">Quick access</h2>
           </div>
           <div className="quickLinkList">
-            <Link className="quickLink" href="https://pypi.org/project/evalkit-core/">
-              <span>
-                <strong>Install from PyPI</strong>
-                <small>evalkit-core · latest release</small>
-              </span>
-              <span className="quickLink__arrow" aria-hidden="true">↗</span>
-            </Link>
             <Link className="quickLink" to="/projects/evalkit/usage/">
               <span>
-                <strong>Usage guide</strong>
+                <strong>EvalKit usage guide</strong>
                 <small>CLI, Python API, plugins, Slurm, troubleshooting</small>
               </span>
               <span className="quickLink__arrow" aria-hidden="true">→</span>
             </Link>
-            <Link className="quickLink" href="https://github.com/lanshi17/EvalKit">
+            <Link className="quickLink" to="/projects/lit-acquisition/usage/">
               <span>
-                <strong>Source repository</strong>
-                <small>Code, issues, and release history</small>
+                <strong>lit-acquisition usage guide</strong>
+                <small>Search workflows, citation graph, HTTP service, Docker</small>
               </span>
-              <span className="quickLink__arrow" aria-hidden="true">↗</span>
-            </Link>
-            <Link className="quickLink" href="https://github.com/lanshi17/EvalKit/blob/master/SPEC.md">
-              <span>
-                <strong>SPEC and contracts</strong>
-                <small>Observable behavior, schemas, and acceptance gates</small>
-              </span>
-              <span className="quickLink__arrow" aria-hidden="true">↗</span>
+              <span className="quickLink__arrow" aria-hidden="true">→</span>
             </Link>
             <Link className="quickLink" to="/projects/notification-hub/usage/">
               <span>
@@ -164,6 +198,41 @@ export default function Home() {
                 <small>Publisher matrix, search pipeline, MCP server, SDK</small>
               </span>
               <span className="quickLink__arrow" aria-hidden="true">→</span>
+            </Link>
+            <Link className="quickLink" href="https://pypi.org/project/evalkit-core/">
+              <span>
+                <strong>Install EvalKit from PyPI</strong>
+                <small>evalkit-core · latest release</small>
+              </span>
+              <span className="quickLink__arrow" aria-hidden="true">↗</span>
+            </Link>
+            <Link className="quickLink" href="https://pypi.org/project/lit-acquisition/">
+              <span>
+                <strong>Install lit-acquisition from PyPI</strong>
+                <small>lit-acquisition · latest release</small>
+              </span>
+              <span className="quickLink__arrow" aria-hidden="true">↗</span>
+            </Link>
+            <Link className="quickLink" href="https://github.com/lanshi17/EvalKit">
+              <span>
+                <strong>EvalKit source repository</strong>
+                <small>Code, issues, and release history</small>
+              </span>
+              <span className="quickLink__arrow" aria-hidden="true">↗</span>
+            </Link>
+            <Link className="quickLink" href="https://github.com/lanshi17/lit-acquisition">
+              <span>
+                <strong>lit-acquisition source repository</strong>
+                <small>Code, issues, and release history</small>
+              </span>
+              <span className="quickLink__arrow" aria-hidden="true">↗</span>
+            </Link>
+            <Link className="quickLink" href="https://github.com/lanshi17/EvalKit/blob/master/SPEC.md">
+              <span>
+                <strong>SPEC and contracts</strong>
+                <small>Observable behavior, schemas, and acceptance gates</small>
+              </span>
+              <span className="quickLink__arrow" aria-hidden="true">↗</span>
             </Link>
           </div>
         </section>

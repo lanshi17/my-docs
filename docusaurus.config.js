@@ -24,6 +24,7 @@ const config = {
       evalkit: 'https://github.com/lanshi17/EvalKit',
       'notification-hub': 'https://github.com/lanshi17/my_vps_infra',
       automatedpubmed: 'https://github.com/lanshi17/AutomatedPubMed',
+      'lit-acquisition': 'https://github.com/lanshi17/lit-acquisition',
     },
   },
   headTags: [
@@ -83,6 +84,15 @@ const config = {
         sidebarPath: require.resolve('./sidebars/automatedpubmed.js'),
       },
     ],
+    [
+      '@docusaurus/plugin-content-docs',
+      {
+        id: 'lit-acquisition-current',
+        path: 'projects/lit-acquisition/current',
+        routeBasePath: 'projects/lit-acquisition',
+        sidebarPath: require.resolve('./sidebars/lit-acquisition.js'),
+      },
+    ],
   ],
   themeConfig: {
     colorMode: {
@@ -101,6 +111,7 @@ const config = {
         { to: '/projects/evalkit/', label: 'EvalKit' },
         { to: '/projects/notification-hub/', label: 'Notification Hub' },
         { to: '/projects/automatedpubmed/', label: 'AutomatedPubMed' },
+        { to: '/projects/lit-acquisition/', label: 'lit-acquisition' },
         {
           type: 'custom-project-github',
           label: 'GitHub',
