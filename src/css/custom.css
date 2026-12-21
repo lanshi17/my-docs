@@ -14,8 +14,11 @@
   --custom-shadow: 0 12px 28px rgb(11 12 15 / 0.042);
 
   --ifm-font-family-base:
-    'Inter Variable', Inter, 'PingFang SC', 'Hiragino Sans GB',
-    'Microsoft YaHei', system-ui, sans-serif;
+    'Source Sans 3 Variable', 'Source Sans 3', 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
+  --ifm-heading-font-family:
+    'Source Serif 4 Variable', 'Source Serif 4', 'Songti SC', 'STSong',
+    'SimSun', 'Noto Serif CJK SC', Georgia, serif;
   --ifm-font-family-monospace:
     ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
   --ifm-font-size-base: 16px;
@@ -108,7 +111,7 @@ html {
 body {
   background: var(--custom-canvas);
   color: var(--custom-ink);
-  letter-spacing: 0.2px;
+  letter-spacing: 0.1px;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -295,16 +298,18 @@ a:hover {
 }
 
 .theme-doc-markdown h1 {
+  font-family: var(--ifm-heading-font-family);
   font-size: 28px;
   line-height: 36px;
-  letter-spacing: 0.3px;
+  letter-spacing: 0;
   margin-bottom: 16px;
 }
 
 .theme-doc-markdown h2 {
+  font-family: var(--ifm-heading-font-family);
   font-size: 20px;
   line-height: 30px;
-  letter-spacing: 0.3px;
+  letter-spacing: 0;
   margin-top: 36px;
   margin-bottom: 12px;
   padding-top: 0;
@@ -312,9 +317,10 @@ a:hover {
 }
 
 .theme-doc-markdown h3 {
+  font-family: var(--ifm-heading-font-family);
   font-size: 16px;
   line-height: 24px;
-  letter-spacing: 0.2px;
+  letter-spacing: 0;
   margin-top: 24px;
   margin-bottom: 8px;
 }
@@ -520,10 +526,11 @@ a:hover {
   max-width: 700px;
   margin: 0 0 12px;
   color: var(--custom-ink);
+  font-family: var(--ifm-heading-font-family);
   font-size: 34px;
   line-height: 44px;
   font-weight: 600;
-  letter-spacing: 0.2px;
+  letter-spacing: 0;
 }
 
 .docsHome__lead {
@@ -546,10 +553,11 @@ a:hover {
 .docsHome__sectionHeader h2 {
   margin: 0;
   color: var(--custom-ink);
+  font-family: var(--ifm-heading-font-family);
   font-size: 20px;
   line-height: 30px;
   font-weight: 600;
-  letter-spacing: 0.3px;
+  letter-spacing: 0;
 }
 
 .projectRow {
