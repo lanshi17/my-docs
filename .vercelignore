@@ -1,0 +1,7 @@
+.git
+.docusaurus
+.npm-cache
+.tmp
+.vercel
+build
+node_modules
