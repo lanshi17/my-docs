@@ -14,7 +14,8 @@ export default function Home() {
             <p className="docsHome__lead">
               Versioned guides and references for tools shipped under
               lanshi.dev. Start with EvalKit, the reproducible AI evaluation
-              framework, or Notification Hub, the unified notification gateway.
+              framework, Notification Hub, the unified notification gateway, or
+              AutomatedPubMed, entitlement-aware PubMed PDF retrieval.
             </p>
           </div>
         </header>
@@ -87,6 +88,34 @@ export default function Home() {
               Open docs
             </Link>
           </article>
+
+          <article className="projectRow">
+            <div className="projectRow__mark" aria-hidden="true">
+              <img src="/img/mark.png" alt="" width="48" height="48" />
+            </div>
+            <div className="projectRow__body">
+              <h3>AutomatedPubMed</h3>
+              <p>
+                Entitlement-aware PubMed PDF retrieval over a real Chrome
+                session, with search-to-download pipelines, sharded resumable
+                runs, and an MCP server.
+              </p>
+              <div className="projectRow__links">
+                <Link to="/projects/automatedpubmed/usage/">
+                  Usage guide
+                </Link>
+                <Link href="https://github.com/lanshi17/AutomatedPubMed">
+                  Repository
+                </Link>
+                <Link href="https://github.com/lanshi17/AutomatedPubMed/blob/master/README.md">
+                  README
+                </Link>
+              </div>
+            </div>
+            <Link className="pill pill--dark" to="/projects/automatedpubmed/">
+              Open docs
+            </Link>
+          </article>
         </section>
 
         <section className="docsHome__section" aria-labelledby="quick-access-heading">
@@ -126,6 +155,13 @@ export default function Home() {
               <span>
                 <strong>Notification Hub guide</strong>
                 <small>API contract, channels, WebSocket, actions, callbacks</small>
+              </span>
+              <span className="quickLink__arrow" aria-hidden="true">→</span>
+            </Link>
+            <Link className="quickLink" to="/projects/automatedpubmed/usage/">
+              <span>
+                <strong>AutomatedPubMed guide</strong>
+                <small>Publisher matrix, search pipeline, MCP server, SDK</small>
               </span>
               <span className="quickLink__arrow" aria-hidden="true">→</span>
             </Link>

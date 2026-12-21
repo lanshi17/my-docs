@@ -135,6 +135,16 @@ export default function Footer() {
                     Notification Hub 使用指南
                   </Link>
                 </li>
+                <li>
+                  <Link className="footer__link-item" to="/projects/automatedpubmed/">
+                    AutomatedPubMed overview
+                  </Link>
+                </li>
+                <li>
+                  <Link className="footer__link-item" to="/projects/automatedpubmed/usage/">
+                    AutomatedPubMed 使用指南
+                  </Link>
+                </li>
               </ul>
             </div>
             <div className="footer__col">

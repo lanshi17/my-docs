@@ -23,6 +23,7 @@ const config = {
     projectRepositories: {
       evalkit: 'https://github.com/lanshi17/EvalKit',
       'notification-hub': 'https://github.com/lanshi17/my_vps_infra',
+      automatedpubmed: 'https://github.com/lanshi17/AutomatedPubMed',
     },
   },
   headTags: [
@@ -73,6 +74,15 @@ const config = {
         sidebarPath: require.resolve('./sidebars/notification-hub.js'),
       },
     ],
+    [
+      '@docusaurus/plugin-content-docs',
+      {
+        id: 'automatedpubmed-current',
+        path: 'projects/automatedpubmed/current',
+        routeBasePath: 'projects/automatedpubmed',
+        sidebarPath: require.resolve('./sidebars/automatedpubmed.js'),
+      },
+    ],
   ],
   themeConfig: {
     colorMode: {
@@ -90,6 +100,7 @@ const config = {
       items: [
         { to: '/projects/evalkit/', label: 'EvalKit' },
         { to: '/projects/notification-hub/', label: 'Notification Hub' },
+        { to: '/projects/automatedpubmed/', label: 'AutomatedPubMed' },
         {
           type: 'custom-project-github',
           label: 'GitHub',
