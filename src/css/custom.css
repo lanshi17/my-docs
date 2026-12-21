@@ -592,8 +592,29 @@ a:hover {
   width: 16px;
   height: 16px;
   flex: 0 0 auto;
-  color: var(--custom-meta);
-  transition: color 150ms ease;
+  color: var(--custom-muted);
+  transition: opacity 150ms ease;
+}
+
+.footer__social--github svg {
+  color: var(--custom-ink);
+}
+
+.footer__social--qq svg {
+  color: #12b7f5;
+}
+
+.footer__social--email svg {
+  color: #ea4335;
+}
+
+.footer__social .footer__brandIcon {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+  border-radius: 4px;
+  object-fit: contain;
+  display: block;
 }
 
 .footer__social:hover {
@@ -602,7 +623,11 @@ a:hover {
 }
 
 .footer__social:hover svg {
-  color: var(--custom-accent);
+  opacity: 0.85;
+}
+
+.footer__social:hover .footer__brandIcon {
+  opacity: 0.85;
 }
 
 .footer__bottom {
