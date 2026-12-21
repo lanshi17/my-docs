@@ -62,6 +62,9 @@ export default function Home() {
               </p>
               <div className="projectRow__links">
                 <Link to="/projects/evalkit/usage/">Usage guide</Link>
+                <Link href="https://pypi.org/project/evalkit-core/">
+                  PyPI
+                </Link>
                 <Link href="https://github.com/lanshi17/EvalKit/blob/master/SPEC.md">
                   SPEC
                 </Link>
@@ -74,6 +77,42 @@ export default function Home() {
               Open docs
             </Link>
           </article>
+        </section>
+
+        <section className="docsHome__section" aria-labelledby="quick-access-heading">
+          <div className="docsHome__sectionHeader">
+            <h2 id="quick-access-heading">Quick access</h2>
+          </div>
+          <div className="quickLinkList">
+            <Link className="quickLink" href="https://pypi.org/project/evalkit-core/">
+              <span>
+                <strong>Install from PyPI</strong>
+                <small>evalkit-core · latest release</small>
+              </span>
+              <span className="quickLink__arrow" aria-hidden="true">↗</span>
+            </Link>
+            <Link className="quickLink" to="/projects/evalkit/usage/">
+              <span>
+                <strong>Usage guide</strong>
+                <small>CLI, Python API, plugins, Slurm, troubleshooting</small>
+              </span>
+              <span className="quickLink__arrow" aria-hidden="true">→</span>
+            </Link>
+            <Link className="quickLink" href="https://github.com/lanshi17/EvalKit">
+              <span>
+                <strong>Source repository</strong>
+                <small>Code, issues, and release history</small>
+              </span>
+              <span className="quickLink__arrow" aria-hidden="true">↗</span>
+            </Link>
+            <Link className="quickLink" href="https://github.com/lanshi17/EvalKit/blob/master/SPEC.md">
+              <span>
+                <strong>SPEC and contracts</strong>
+                <small>Observable behavior, schemas, and acceptance gates</small>
+              </span>
+              <span className="quickLink__arrow" aria-hidden="true">↗</span>
+            </Link>
+          </div>
         </section>
       </main>
     </Layout>

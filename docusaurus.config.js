@@ -68,27 +68,6 @@ const config = {
         },
       ],
     },
-    footer: {
-      style: 'light',
-      links: [
-        {
-          title: 'Projects',
-          items: [
-            { label: 'EvalKit', to: '/projects/evalkit/' },
-          ],
-        },
-        {
-          title: 'More',
-          items: [
-            {
-              label: 'GitHub',
-              href: 'https://github.com/lanshi17/EvalKit',
-            },
-          ],
-        },
-      ],
-      copyright: `Copyright © ${new Date().getFullYear()} lanshi.dev`,
-    },
   },
 };
 
