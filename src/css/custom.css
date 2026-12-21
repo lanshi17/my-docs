@@ -14,14 +14,14 @@
   --custom-shadow: 0 12px 28px rgb(11 12 15 / 0.042);
 
   --ifm-font-family-base:
-    'JetBrains Mono Variable', 'JetBrains Mono', 'PingFang SC',
-    'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', monospace;
+    'Source Sans 3 Variable', 'Source Sans 3', 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
   --ifm-heading-font-family: var(--ifm-font-family-base);
   --ifm-font-family-monospace:
     'JetBrains Mono Variable', 'JetBrains Mono', 'PingFang SC',
     'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', monospace;
-  --ifm-font-size-base: 15px;
-  --ifm-line-height-base: 1.8;
+  --ifm-font-size-base: 16px;
+  --ifm-line-height-base: 1.75;
   --ifm-heading-font-weight: 600;
   --ifm-color-primary: #5b58ff;
   --ifm-color-primary-dark: #4d4af0;
@@ -110,7 +110,7 @@ html {
 body {
   background: var(--custom-canvas);
   color: var(--custom-ink);
-  letter-spacing: 0;
+  letter-spacing: 0.1px;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -340,6 +340,7 @@ a:hover {
 }
 
 .theme-doc-markdown code {
+  font-family: var(--ifm-font-family-monospace);
   background: var(--ifm-code-background);
   border: 1px solid var(--custom-line);
   border-radius: 6px;
@@ -349,6 +350,7 @@ a:hover {
 }
 
 .theme-doc-markdown pre code {
+  font-family: var(--ifm-font-family-monospace);
   border: none;
   background: transparent;
   padding: 0;

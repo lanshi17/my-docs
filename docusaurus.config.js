@@ -56,7 +56,7 @@ const config = {
       items: [
         { to: '/projects/evalkit/', label: 'EvalKit' },
         {
-          href: 'https://github.com/lanshi17',
+          href: 'https://github.com/lanshi17/EvalKit',
           label: 'GitHub',
           position: 'right',
         },
@@ -76,7 +76,7 @@ const config = {
           items: [
             {
               label: 'GitHub',
-              href: 'https://github.com/lanshi17',
+              href: 'https://github.com/lanshi17/EvalKit',
             },
           ],
         },
