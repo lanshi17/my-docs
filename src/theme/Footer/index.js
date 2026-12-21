@@ -125,6 +125,16 @@ export default function Footer() {
                     EvalKit on PyPI
                   </Link>
                 </li>
+                <li>
+                  <Link className="footer__link-item" to="/projects/notification-hub/">
+                    Notification Hub overview
+                  </Link>
+                </li>
+                <li>
+                  <Link className="footer__link-item" to="/projects/notification-hub/usage/">
+                    Notification Hub 使用指南
+                  </Link>
+                </li>
               </ul>
             </div>
             <div className="footer__col">

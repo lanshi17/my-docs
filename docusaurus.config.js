@@ -22,6 +22,7 @@ const config = {
     docsRepository: 'https://github.com/lanshi17/my-docs',
     projectRepositories: {
       evalkit: 'https://github.com/lanshi17/EvalKit',
+      'notification-hub': 'https://github.com/lanshi17/my_vps_infra',
     },
   },
   headTags: [
@@ -63,6 +64,15 @@ const config = {
         sidebarPath: require.resolve('./sidebars/evalkit.js'),
       },
     ],
+    [
+      '@docusaurus/plugin-content-docs',
+      {
+        id: 'notification-hub-current',
+        path: 'projects/notification-hub/current',
+        routeBasePath: 'projects/notification-hub',
+        sidebarPath: require.resolve('./sidebars/notification-hub.js'),
+      },
+    ],
   ],
   themeConfig: {
     colorMode: {
@@ -79,6 +89,7 @@ const config = {
       },
       items: [
         { to: '/projects/evalkit/', label: 'EvalKit' },
+        { to: '/projects/notification-hub/', label: 'Notification Hub' },
         {
           type: 'custom-project-github',
           label: 'GitHub',

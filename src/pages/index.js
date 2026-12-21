@@ -14,7 +14,7 @@ export default function Home() {
             <p className="docsHome__lead">
               Versioned guides and references for tools shipped under
               lanshi.dev. Start with EvalKit, the reproducible AI evaluation
-              framework.
+              framework, or Notification Hub, the unified notification gateway.
             </p>
           </div>
         </header>
@@ -60,6 +60,33 @@ export default function Home() {
               Open docs
             </Link>
           </article>
+
+          <article className="projectRow">
+            <div className="projectRow__mark" aria-hidden="true">
+              <img src="/img/mark.png" alt="" width="48" height="48" />
+            </div>
+            <div className="projectRow__body">
+              <h3>Notification Hub</h3>
+              <p>
+                Unified notification gateway with preset/level routing,
+                WebSocket delivery, action links, and signed callbacks.
+              </p>
+              <div className="projectRow__links">
+                <Link to="/projects/notification-hub/usage/">
+                  Usage guide
+                </Link>
+                <Link href="https://notify.lanshi.dev/health">
+                  Health check
+                </Link>
+                <Link href="https://github.com/lanshi17/my_vps_infra">
+                  Repository
+                </Link>
+              </div>
+            </div>
+            <Link className="pill pill--dark" to="/projects/notification-hub/">
+              Open docs
+            </Link>
+          </article>
         </section>
 
         <section className="docsHome__section" aria-labelledby="quick-access-heading">
@@ -94,6 +121,13 @@ export default function Home() {
                 <small>Observable behavior, schemas, and acceptance gates</small>
               </span>
               <span className="quickLink__arrow" aria-hidden="true">↗</span>
+            </Link>
+            <Link className="quickLink" to="/projects/notification-hub/usage/">
+              <span>
+                <strong>Notification Hub guide</strong>
+                <small>API contract, channels, WebSocket, actions, callbacks</small>
+              </span>
+              <span className="quickLink__arrow" aria-hidden="true">→</span>
             </Link>
           </div>
         </section>

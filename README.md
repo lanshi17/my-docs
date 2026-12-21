@@ -7,6 +7,7 @@ single Vercel project.
 
 - Landing page: `https://docs.lanshi.dev/`
 - EvalKit: `https://docs.lanshi.dev/projects/evalkit/`
+- Notification Hub: `https://docs.lanshi.dev/projects/notification-hub/`
 Each docs plugin instance maps one project/version folder under `projects/` to
 its `routeBasePath`, so version URLs stay explicit and independent per project.
 Only projects with real documentation are registered; future projects map to
