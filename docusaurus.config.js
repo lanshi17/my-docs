@@ -17,6 +17,12 @@ const config = {
     defaultLocale: 'en',
     locales: ['en'],
   },
+  customFields: {
+    docsRepository: 'https://github.com/lanshi17/my-docs',
+    projectRepositories: {
+      evalkit: 'https://github.com/lanshi17/EvalKit',
+    },
+  },
   presets: [
     [
       'classic',
@@ -56,7 +62,7 @@ const config = {
       items: [
         { to: '/projects/evalkit/', label: 'EvalKit' },
         {
-          href: 'https://github.com/lanshi17/EvalKit',
+          type: 'custom-project-github',
           label: 'GitHub',
           position: 'right',
         },
