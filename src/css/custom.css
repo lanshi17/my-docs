@@ -14,15 +14,14 @@
   --custom-shadow: 0 12px 28px rgb(11 12 15 / 0.042);
 
   --ifm-font-family-base:
-    'Source Sans 3 Variable', 'Source Sans 3', 'PingFang SC',
-    'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
-  --ifm-heading-font-family:
-    'Source Serif 4 Variable', 'Source Serif 4', 'Songti SC', 'STSong',
-    'SimSun', 'Noto Serif CJK SC', Georgia, serif;
+    'JetBrains Mono Variable', 'JetBrains Mono', 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', monospace;
+  --ifm-heading-font-family: var(--ifm-font-family-base);
   --ifm-font-family-monospace:
-    ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
-  --ifm-font-size-base: 16px;
-  --ifm-line-height-base: 1.75;
+    'JetBrains Mono Variable', 'JetBrains Mono', 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', monospace;
+  --ifm-font-size-base: 15px;
+  --ifm-line-height-base: 1.8;
   --ifm-heading-font-weight: 600;
   --ifm-color-primary: #5b58ff;
   --ifm-color-primary-dark: #4d4af0;
@@ -111,7 +110,7 @@ html {
 body {
   background: var(--custom-canvas);
   color: var(--custom-ink);
-  letter-spacing: 0.1px;
+  letter-spacing: 0;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
