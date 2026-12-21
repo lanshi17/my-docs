@@ -36,7 +36,7 @@ const config = {
         id: 'evalkit-current',
         path: 'projects/evalkit/current',
         routeBasePath: 'projects/evalkit',
-        sidebarPath: false,
+        sidebarPath: require.resolve('./sidebars/evalkit.js'),
       },
     ],
   ],
@@ -46,6 +46,13 @@ const config = {
     },
     navbar: {
       title: 'lanshi.dev Docs',
+      logo: {
+        alt: 'lanshi.dev Docs',
+        src: 'img/mark.svg',
+        srcDark: 'img/mark.svg',
+        width: 28,
+        height: 28,
+      },
       items: [
         { to: '/projects/evalkit/', label: 'EvalKit' },
         {
@@ -56,7 +63,7 @@ const config = {
       ],
     },
     footer: {
-      style: 'dark',
+      style: 'light',
       links: [
         {
           title: 'Projects',
