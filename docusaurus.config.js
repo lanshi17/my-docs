@@ -6,6 +6,7 @@ const config = {
   tagline: 'Project documentation hub',
   url: 'https://docs.lanshi.dev',
   baseUrl: '/',
+  favicon: 'img/favicon.ico',
   trailingSlash: true,
   onBrokenLinks: 'throw',
   markdown: {
@@ -23,6 +24,23 @@ const config = {
       evalkit: 'https://github.com/lanshi17/EvalKit',
     },
   },
+  headTags: [
+    {
+      tagName: 'link',
+      attributes: {
+        rel: 'apple-touch-icon',
+        sizes: '180x180',
+        href: '/img/apple-touch-icon.png',
+      },
+    },
+    {
+      tagName: 'meta',
+      attributes: {
+        name: 'theme-color',
+        content: '#5B58FF',
+      },
+    },
+  ],
   presets: [
     [
       'classic',
@@ -54,8 +72,8 @@ const config = {
       title: 'lanshi.dev Docs',
       logo: {
         alt: 'lanshi.dev Docs',
-        src: 'img/mark.svg',
-        srcDark: 'img/mark.svg',
+        src: 'img/mark.png',
+        srcDark: 'img/mark.png',
         width: 28,
         height: 28,
       },

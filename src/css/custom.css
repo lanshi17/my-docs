@@ -160,6 +160,7 @@ a:hover {
 .navbar__logo img {
   width: 28px;
   height: 28px;
+  border-radius: 8px;
   display: block;
 }
 
@@ -546,6 +547,7 @@ a:hover {
   display: block;
   width: 28px;
   height: 28px;
+  border-radius: 8px;
 }
 
 .footer__tagline {
@@ -724,11 +726,15 @@ a:hover {
   width: 48px;
   height: 48px;
   border-radius: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--custom-accent);
-  background: var(--custom-accent-soft);
+  overflow: hidden;
+}
+
+.projectRow__mark img {
+  display: block;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  object-fit: cover;
 }
 
 .projectRow__body {

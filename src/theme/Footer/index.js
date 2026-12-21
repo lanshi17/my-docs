@@ -95,7 +95,7 @@ export default function Footer() {
         <div className="footer__top">
           <div className="footer__brand">
             <Link className="footer__brandLink" to="/">
-              <img src="/img/mark.svg" alt="" width="28" height="28" />
+              <img src="/img/mark.png" alt="" width="28" height="28" />
               <span>lanshi.dev Docs</span>
             </Link>
             <p className="footer__tagline">

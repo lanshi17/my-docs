@@ -35,24 +35,7 @@ export default function Home() {
 
           <article className="projectRow">
             <div className="projectRow__mark" aria-hidden="true">
-              <svg
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path
-                  d="M4.75 4.75H14.5C17.2614 4.75 19.5 6.98858 19.5 9.75C19.5 12.5114 17.2614 14.75 14.5 14.75H9.25V17.25H19.25V19.25H4.75V4.75Z"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                  strokeLinejoin="round"
-                />
-                <path
-                  d="M9.25 8.75H13.5C14.4665 8.75 15.25 9.5335 15.25 10.5V11C15.25 11.9665 14.4665 12.75 13.5 12.75H9.25V8.75Z"
-                  fill="currentColor"
-                />
-              </svg>
+              <img src="/img/mark.png" alt="" width="48" height="48" />
             </div>
             <div className="projectRow__body">
               <h3>EvalKit</h3>
