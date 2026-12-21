@@ -1,0 +1,27 @@
+:root {
+  --ifm-color-primary: #2e5c8a;
+  --ifm-color-primary-dark: #294f7a;
+  --ifm-color-primary-darker: #264a73;
+  --ifm-color-primary-light: #3a6c9c;
+  --ifm-color-primary-lighter: #4375a5;
+  --ifm-color-primary-lightest: #5b8bb8;
+}
+
+.heroBanner {
+  padding: 4rem 0;
+  text-align: center;
+  background: linear-gradient(135deg, #eef4fb 0%, #dfeaf7 100%);
+}
+
+.projectCards {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  margin: 2rem 0;
+}
+
+.projectCard {
+  border: 1px solid var(--ifm-color-emphasis-200);
+  border-radius: 8px;
+  padding: 1.25rem;
+}
