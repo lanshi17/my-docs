@@ -7,14 +7,11 @@ single Vercel project.
 
 - Landing page: `https://docs.lanshi.dev/`
 - EvalKit: `https://docs.lanshi.dev/projects/evalkit/`
-- Ops Platform latest: `https://docs.lanshi.dev/projects/ops-platform/`
-- Ops Platform 1.0: `https://docs.lanshi.dev/projects/ops-platform/1.0/`
-- Ops Platform 2.0: `https://docs.lanshi.dev/projects/ops-platform/2.0/`
-- AI Agent latest: `https://docs.lanshi.dev/projects/ai-agent/`
-- AI Agent 1.0: `https://docs.lanshi.dev/projects/ai-agent/1.0/`
-
 Each docs plugin instance maps one project/version folder under `projects/` to
 its `routeBasePath`, so version URLs stay explicit and independent per project.
+Only projects with real documentation are registered; future projects map to
+`/projects/<project-name>/` and optional `/projects/<project-name>/<version>/`
+routes.
 
 ## Local development
 

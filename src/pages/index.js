@@ -7,16 +7,6 @@ const projects = [
     description: 'Reproducible AI evaluation framework documentation.',
     to: '/projects/evalkit/',
   },
-  {
-    name: 'Ops Platform',
-    description: 'Operations platform documentation and versioned guides.',
-    to: '/projects/ops-platform/',
-  },
-  {
-    name: 'AI Agent',
-    description: 'AI agent platform documentation and versioned guides.',
-    to: '/projects/ai-agent/',
-  },
 ];
 
 export default function Home() {
