@@ -56,26 +56,15 @@ function getLanguageLabel(language) {
 export default function CodeBlockLayout({className}) {
   const {metadata} = useCodeBlockContext();
   const languageLabel = getLanguageLabel(metadata.language);
-  const lineCount = metadata.code ? metadata.code.split('\n').length : 0;
 
   return (
     <Container as="div" className={clsx(className, metadata.className)}>
       <div className="codeBlockHeader">
-        <span className="codeBlockHeader__dots" aria-hidden="true">
-          <i />
-          <i />
-          <i />
-        </span>
         <span className="codeBlockHeader__title">
           {metadata.title ? <Title>{metadata.title}</Title> : languageLabel}
         </span>
         {metadata.title ? (
           <span className="codeBlockHeader__language">{languageLabel}</span>
-        ) : null}
-        {lineCount > 0 ? (
-          <span className="codeBlockHeader__meta">
-            {lineCount} {lineCount === 1 ? 'line' : 'lines'}
-          </span>
         ) : null}
         <Buttons className="codeBlockHeader__actions" />
       </div>
