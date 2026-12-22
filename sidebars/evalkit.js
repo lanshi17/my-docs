@@ -3,6 +3,7 @@ const sidebars = {
   evalkitSidebar: [
     { type: 'doc', id: 'index', label: 'Overview' },
     { type: 'doc', id: 'usage', label: 'Usage Guide' },
+    { type: 'doc', id: 'releases', label: 'Release Notes' },
   ],
 };
 
