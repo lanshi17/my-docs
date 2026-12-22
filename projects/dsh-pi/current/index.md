@@ -16,6 +16,7 @@ and event-driven Feishu tasks.
 
 - [使用指南](/projects/dsh-pi/usage/)
 - [文档目录](/projects/dsh-pi/directory/)
+- [配置参考](/projects/dsh-pi/configuration/)
 - [Live demos](https://github.com/lanshi17/dsh-pi#live-demos)
 - [npm package](https://www.npmjs.com/package/@deepseek-harness-pi/dsh-pi)
 - [README](https://github.com/lanshi17/dsh-pi/blob/master/README.md)
@@ -78,6 +79,16 @@ First launch initializes a DSH profile. Then:
 Use `dsh-pi data` to print the private data directory, `dsh-pi setup` to repair
 the profile, `dsh-pi doctor` to check runtime health, and
 `dsh-pi update [--check]` to update `dsh-pi` itself.
+
+## 文档结构
+
+- [快速开始](/projects/dsh-pi/getting-started/install/)
+- [终端使用与工作流](/projects/dsh-pi/usage/)：界面、预览、输入、面板、会话、编排、headless
+- [模型与凭据](/projects/dsh-pi/models/providers/)
+- [事件与自动化](/projects/dsh-pi/usage/events/)
+- [配置参考](/projects/dsh-pi/configuration/)
+- [运维与数据](/projects/dsh-pi/operations/data/)
+- [开发与参考](/projects/dsh-pi/reference/development/)
 
 ## Current release
 
