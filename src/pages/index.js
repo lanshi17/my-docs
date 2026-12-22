@@ -102,6 +102,27 @@ const projects = [
       },
     ],
   },
+  {
+    name: 'dsh-pi',
+    mark: 'P',
+    accent: 'indigo',
+    href: '/projects/dsh-pi/',
+    description:
+      'Native fullscreen coding terminal and plugin for DeepSeek Harness: embedded previews, prompt prediction, provider catalog, orchestration, and Feishu task events.',
+    links: [
+      {label: 'Usage guide', to: '/projects/dsh-pi/usage/'},
+      {label: '文档目录', to: '/projects/dsh-pi/directory/'},
+      {
+        label: 'Live demos',
+        href: 'https://github.com/lanshi17/dsh-pi#live-demos',
+      },
+      {
+        label: 'npm',
+        href: 'https://www.npmjs.com/package/@deepseek-harness-pi/dsh-pi',
+      },
+      {label: 'GitHub', href: 'https://github.com/lanshi17/dsh-pi'},
+    ],
+  },
 ];
 
 export default function Home() {
@@ -116,8 +137,8 @@ export default function Home() {
             <h1>Documentation for lanshi.dev projects</h1>
             <p className="docsHome__lead">
               Versioned guides and references for tools shipped under
-              lanshi.dev: EvalKit, lit-acquisition, Notification Hub, and
-              AutomatedPubMed.
+              lanshi.dev: EvalKit, lit-acquisition, Notification Hub,
+              AutomatedPubMed, and dsh-pi.
             </p>
             <div className="docsHome__actions">
               <button

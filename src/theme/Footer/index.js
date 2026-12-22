@@ -127,6 +127,19 @@ const projectColumns = [
       {label: 'GitHub', href: 'https://github.com/lanshi17/lit-acquisition'},
     ],
   },
+  {
+    title: 'dsh-pi',
+    links: [
+      {label: 'Overview', to: '/projects/dsh-pi/'},
+      {label: '使用指南', to: '/projects/dsh-pi/usage/'},
+      {label: '文档目录', to: '/projects/dsh-pi/directory/'},
+      {
+        label: 'npm package',
+        href: 'https://www.npmjs.com/package/@deepseek-harness-pi/dsh-pi',
+      },
+      {label: 'GitHub', href: 'https://github.com/lanshi17/dsh-pi'},
+    ],
+  },
 ];
 
 export default function Footer() {

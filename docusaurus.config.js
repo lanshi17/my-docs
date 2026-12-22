@@ -19,6 +19,11 @@ const docsProjects = [
     title: 'lit-acquisition',
     routeBasePath: '/projects/lit-acquisition',
   },
+  {
+    key: 'dsh-pi',
+    title: 'dsh-pi',
+    routeBasePath: '/projects/dsh-pi',
+  },
 ];
 
 /** @type {import('@docusaurus/types').Config} */
@@ -46,6 +51,7 @@ const config = {
       'notification-hub': 'https://github.com/lanshi17/my_vps_infra',
       automatedpubmed: 'https://github.com/lanshi17/AutomatedPubMed',
       'lit-acquisition': 'https://github.com/lanshi17/lit-acquisition',
+      'dsh-pi': 'https://github.com/lanshi17/dsh-pi',
     },
   },
   headTags: [
@@ -120,6 +126,15 @@ const config = {
         sidebarPath: require.resolve('./sidebars/lit-acquisition.js'),
       },
     ],
+    [
+      '@docusaurus/plugin-content-docs',
+      {
+        id: 'dsh-pi-current',
+        path: 'projects/dsh-pi/current',
+        routeBasePath: 'projects/dsh-pi',
+        sidebarPath: require.resolve('./sidebars/dsh-pi.js'),
+      },
+    ],
   ],
   themeConfig: {
     colorMode: {
@@ -143,6 +158,7 @@ const config = {
         { to: '/projects/notification-hub/', label: 'Notification Hub' },
         { to: '/projects/automatedpubmed/', label: 'AutomatedPubMed' },
         { to: '/projects/lit-acquisition/', label: 'lit-acquisition' },
+        { to: '/projects/dsh-pi/', label: 'dsh-pi' },
         {
           type: 'custom-doc-search',
           position: 'right',

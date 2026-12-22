@@ -10,6 +10,7 @@ single Vercel project.
 - Notification Hub: `https://docs.lanshi.dev/projects/notification-hub/`
 - AutomatedPubMed: `https://docs.lanshi.dev/projects/automatedpubmed/`
 - lit-acquisition: `https://docs.lanshi.dev/projects/lit-acquisition/`
+- dsh-pi: `https://docs.lanshi.dev/projects/dsh-pi/`
 Each docs plugin instance maps one project/version folder under `projects/` to
 its `routeBasePath`, so version URLs stay explicit and independent per project.
 Only projects with real documentation are registered; future projects map to
