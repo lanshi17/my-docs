@@ -151,12 +151,22 @@ function derivePages(markdownFiles, basePath) {
 }
 
 function buildDefaultLinks(pages, repo, includeOverview) {
-  const links = pages
-    .filter((page) => includeOverview || !page.isIndex)
-    .map((page) => ({
-      label: includeOverview && page.isIndex ? 'Overview' : page.label,
-      to: page.href,
-    }));
+  const links = [];
+  if (includeOverview) {
+    const indexPage = pages.find((page) => page.isIndex);
+    if (indexPage) {
+      links.push({label: 'Overview', to: indexPage.href});
+    }
+  }
+  const nonIndexPages = pages.filter((page) => !page.isIndex);
+  const featured = [...nonIndexPages].sort((a, b) => {
+    const score = (page) =>
+      /\/usage\/$/.test(page.href) || /usage|使用指南/i.test(page.label) ? 0 : 1;
+    return score(a) - score(b);
+  });
+  for (const page of featured.slice(0, 3)) {
+    links.push({label: page.label, to: page.href});
+  }
   if (repo) {
     links.push({label: 'GitHub', href: repo});
   }
