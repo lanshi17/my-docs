@@ -4,17 +4,17 @@
 
 const lightTheme = {
   plain: {
-    color: '#1f2430',
-    backgroundColor: '#f6f8fb',
+    color: '#2b2350',
+    backgroundColor: '#f8f4ff',
   },
   styles: [
     {
       types: ['comment', 'prolog', 'doctype', 'cdata'],
-      style: {color: '#667085', fontStyle: 'italic'},
+      style: {color: '#6b6190', fontStyle: 'italic'},
     },
     {
       types: ['punctuation', 'operator', 'entity'],
-      style: {color: '#535b6b'},
+      style: {color: '#5a5178'},
     },
     {
       types: ['property', 'tag', 'constant', 'symbol', 'deleted'],
@@ -45,41 +45,41 @@ const lightTheme = {
 
 const darkTheme = {
   plain: {
-    color: '#e6eaf2',
-    backgroundColor: '#12151c',
+    color: '#f4efff',
+    backgroundColor: '#191430',
   },
   styles: [
     {
       types: ['comment', 'prolog', 'doctype', 'cdata'],
-      style: {color: '#8a94a6', fontStyle: 'italic'},
+      style: {color: '#a79fce', fontStyle: 'italic'},
     },
     {
       types: ['punctuation', 'operator', 'entity'],
-      style: {color: '#9aa4b6'},
+      style: {color: '#b0a6d8'},
     },
     {
       types: ['property', 'tag', 'constant', 'symbol', 'deleted'],
-      style: {color: '#ff9b8f'},
+      style: {color: '#ff9ecf'},
     },
     {
       types: ['boolean', 'number'],
-      style: {color: '#f2b26b'},
+      style: {color: '#ffd08a'},
     },
     {
       types: ['selector', 'attr-name', 'string', 'char', 'builtin', 'inserted'],
-      style: {color: '#7bdca2'},
+      style: {color: '#8ef0c4'},
     },
     {
       types: ['atrule', 'attr-value', 'keyword'],
-      style: {color: '#a5a2ff'},
+      style: {color: '#c8b3ff'},
     },
     {
       types: ['function', 'class-name'],
-      style: {color: '#8cc8ff'},
+      style: {color: '#8fd3ff'},
     },
     {
       types: ['regex', 'important', 'variable'],
-      style: {color: '#f2b26b'},
+      style: {color: '#ffd08a'},
     },
   ],
 };

@@ -1,10 +1,31 @@
 import Link from '@docusaurus/Link';
 import Layout from '@theme/Layout';
+import {openSearch} from '@site/src/components/DocSearch/DocSearchDialog';
+
+function SearchIcon() {
+  return (
+    <svg
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <circle cx="11" cy="11" r="7" />
+      <path d="m16.5 16.5 4 4" />
+    </svg>
+  );
+}
 
 const projects = [
   {
     name: 'EvalKit',
     mark: 'E',
+    accent: 'indigo',
     href: '/projects/evalkit/',
     description:
       'Reproducible AI evaluation with locked manifests, fail-closed verification, and zero-inference re-scoring.',
@@ -25,6 +46,7 @@ const projects = [
   {
     name: 'Notification Hub',
     mark: 'N',
+    accent: 'pink',
     href: '/projects/notification-hub/',
     description:
       'Unified notification gateway with preset/level routing, WebSocket delivery, action links, and signed callbacks.',
@@ -40,6 +62,7 @@ const projects = [
   {
     name: 'AutomatedPubMed',
     mark: 'A',
+    accent: 'sky',
     href: '/projects/automatedpubmed/',
     description:
       'Entitlement-aware PubMed PDF retrieval over a real Chrome session, with search-to-download pipelines, sharded resumable runs, and an MCP server.',
@@ -58,6 +81,7 @@ const projects = [
   {
     name: 'lit-acquisition',
     mark: 'L',
+    accent: 'sunny',
     href: '/projects/lit-acquisition/',
     description:
       'Multilingual biomedical literature acquisition across 18+ providers, with citation-graph traversal and an optional HTTP service.',
@@ -88,12 +112,38 @@ export default function Home() {
     >
       <main className="docsHome">
         <header className="docsHome__masthead">
-          <h1>Documentation for lanshi.dev projects</h1>
-          <p className="docsHome__lead">
-            Versioned guides and references for tools shipped under
-            lanshi.dev: EvalKit, lit-acquisition, Notification Hub, and
-            AutomatedPubMed.
-          </p>
+          <div className="docsHome__intro">
+            <h1>Documentation for lanshi.dev projects</h1>
+            <p className="docsHome__lead">
+              Versioned guides and references for tools shipped under
+              lanshi.dev: EvalKit, lit-acquisition, Notification Hub, and
+              AutomatedPubMed.
+            </p>
+            <div className="docsHome__actions">
+              <button
+                type="button"
+                className="pill pill--dark docsHome__searchCta"
+                onClick={openSearch}
+              >
+                <SearchIcon />
+                <span>Search docs</span>
+              </button>
+            </div>
+          </div>
+          <div className="docsHome__mascot" aria-hidden="true">
+            <div className="docsHome__speechBubble">
+              Pick a project and dive in!
+            </div>
+            <div className="docsHome__mascotFrame">
+              <img src="/img/mark.png" alt="" width="176" height="176" />
+            </div>
+            <span className="docsHome__sparkle docsHome__sparkle--one">
+              ✦
+            </span>
+            <span className="docsHome__sparkle docsHome__sparkle--two">
+              ✧
+            </span>
+          </div>
         </header>
 
         <section
@@ -106,7 +156,10 @@ export default function Home() {
 
           <div className="projectList">
             {projects.map((project) => (
-              <article className="projectRow" key={project.name}>
+              <article
+                className={`projectRow projectRow--${project.accent}`}
+                key={project.name}
+              >
                 <div className="projectRow__mark" aria-hidden="true">
                   <span>{project.mark}</span>
                 </div>
