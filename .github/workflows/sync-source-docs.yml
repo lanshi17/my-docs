@@ -106,7 +106,7 @@ jobs:
           echo "source_ref=${source_ref}" >> "$GITHUB_OUTPUT"
 
       - name: Checkout source repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7.0.1
         with:
           repository: ${{ steps.context.outputs.source_repository }}
           ref: ${{ steps.context.outputs.source_ref }}
@@ -115,7 +115,7 @@ jobs:
           persist-credentials: false
 
       - name: Checkout docs repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7.0.1
         with:
           repository: ${{ inputs.docs-repository }}
           ref: ${{ inputs.docs-branch }}
@@ -123,9 +123,9 @@ jobs:
           path: docs-site
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7.2.0
         with:
-          node-version: 22
+          node-version: '26'
           cache: npm
           cache-dependency-path: docs-site/package-lock.json
 

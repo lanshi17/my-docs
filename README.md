@@ -26,6 +26,8 @@ npm run build
 npm test
 ```
 
+Requires Node.js 24 or newer (CI verifies Node 24 and 26).
+
 `npm test` checks the local search index parser and verifies that every
 registered project document is indexed. When `build/` exists, it also
 validates every generated search route and heading anchor against the built
