@@ -1,0 +1,26 @@
+{
+  "key": "dsh-pi",
+  "title": "dsh-pi",
+  "description": "Native fullscreen coding terminal and plugin for DeepSeek Harness: embedded previews, prompt prediction, provider catalog, orchestration, and Feishu task events.",
+  "mark": "P",
+  "accent": "indigo",
+  "order": 50,
+  "repo": "https://github.com/lanshi17/dsh-pi",
+  "routeBasePath": "/projects/dsh-pi",
+  "docPath": "projects/dsh-pi/current",
+  "sidebarPath": "sidebars/dsh-pi.js",
+  "links": [
+    {"label": "Usage guide", "to": "/projects/dsh-pi/usage/"},
+    {"label": "文档目录", "to": "/projects/dsh-pi/directory/"},
+    {"label": "Live demos", "href": "https://github.com/lanshi17/dsh-pi#live-demos"},
+    {"label": "npm", "href": "https://www.npmjs.com/package/@deepseek-harness-pi/dsh-pi"},
+    {"label": "GitHub", "href": "https://github.com/lanshi17/dsh-pi"}
+  ],
+  "footerLinks": [
+    {"label": "Overview", "to": "/projects/dsh-pi/"},
+    {"label": "使用指南", "to": "/projects/dsh-pi/usage/"},
+    {"label": "文档目录", "to": "/projects/dsh-pi/directory/"},
+    {"label": "npm package", "href": "https://www.npmjs.com/package/@deepseek-harness-pi/dsh-pi"},
+    {"label": "GitHub", "href": "https://github.com/lanshi17/dsh-pi"}
+  ]
+}

@@ -5,6 +5,7 @@ const path = require('node:path');
 
 const siteDir = path.resolve(__dirname, '..');
 const docSearchPlugin = require('../plugins/doc-search');
+const {loadRegisteredProjects} = require('../scripts/project-registry.cjs');
 const {
   parseDocument,
   readFrontMatter,
@@ -169,6 +170,29 @@ test('parseDocument falls back to filename slugs and frontmatter titles', () => 
   assert.equal(nestedPage.href, '/projects/fixture/usage/quickstart/');
 });
 
+test('parseDocument maps nested docs and folder indexes to Docusaurus routes', () => {
+  const project = {key: 'fixture', title: 'Fixture'};
+  const source = ['# Nested', '', '## Section', '', 'Nested body.'].join('\n');
+
+  const nestedPage = parseDocument({
+    source,
+    project,
+    routeBasePath: '/projects/fixture',
+    fileName: 'guide.md',
+    relativePath: 'usage/guide.md',
+  });
+  const folderIndex = parseDocument({
+    source,
+    project,
+    routeBasePath: '/projects/fixture',
+    fileName: 'index.md',
+    relativePath: 'usage/index.md',
+  });
+
+  assert.equal(nestedPage.href, '/projects/fixture/usage/guide/');
+  assert.equal(folderIndex.href, '/projects/fixture/usage/');
+});
+
 test('search index covers every registered project document', async () => {
   const {pages, options} = await loadRealPages();
   const configuredKeys = [...new Set(options.projects.map((project) => project.key))].sort();
@@ -178,7 +202,7 @@ test('search index covers every registered project document', async () => {
     .filter(
       (entry) =>
         entry.isDirectory() &&
-        fs.existsSync(path.join(projectDir, entry.name, 'current')),
+        fs.existsSync(path.join(projectDir, entry.name, 'project.json')),
     )
     .map((entry) => entry.name)
     .sort();
@@ -209,6 +233,36 @@ test('search index covers every registered project document', async () => {
         assert.ok(section.heading || section.text, `${page.href} section has content`);
       }
     }
+  }
+});
+
+test('project registry metadata loads consistently for every registered project', () => {
+  const projects = loadRegisteredProjects(siteDir);
+  const keys = projects.map((project) => project.key);
+  for (const expectedKey of [
+    'evalkit',
+    'notification-hub',
+    'automatedpubmed',
+    'lit-acquisition',
+    'dsh-pi',
+  ]) {
+    assert.ok(keys.includes(expectedKey), `${expectedKey} is registered`);
+  }
+  const routes = new Set();
+  for (const project of projects) {
+    assert.ok(project.title);
+    assert.ok(project.description);
+    assert.ok(project.mark);
+    assert.ok(!routes.has(project.routeBasePath), `${project.routeBasePath} is unique`);
+    routes.add(project.routeBasePath);
+    assert.ok(
+      fs.existsSync(path.join(siteDir, project.sidebarPath)),
+      `sidebar exists for ${project.key}`,
+    );
+    assert.ok(
+      fs.existsSync(path.join(siteDir, 'projects', project.key, 'project.json')),
+      `project.json exists for ${project.key}`,
+    );
   }
 });
 

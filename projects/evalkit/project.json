@@ -1,0 +1,25 @@
+{
+  "key": "evalkit",
+  "title": "EvalKit",
+  "description": "Reproducible AI evaluation with locked manifests, fail-closed verification, and zero-inference re-scoring.",
+  "mark": "E",
+  "accent": "indigo",
+  "order": 10,
+  "repo": "https://github.com/lanshi17/EvalKit",
+  "routeBasePath": "/projects/evalkit",
+  "docPath": "projects/evalkit/current",
+  "sidebarPath": "sidebars/evalkit.js",
+  "links": [
+    {"label": "Usage guide", "to": "/projects/evalkit/usage/"},
+    {"label": "PyPI", "href": "https://pypi.org/project/evalkit-core/"},
+    {"label": "SPEC", "href": "https://github.com/lanshi17/EvalKit/blob/master/SPEC.md"},
+    {"label": "Architecture", "href": "https://github.com/lanshi17/EvalKit/blob/master/docs/architecture/ARCH-001-evalkit-v1.md"},
+    {"label": "GitHub", "href": "https://github.com/lanshi17/EvalKit"}
+  ],
+  "footerLinks": [
+    {"label": "Overview", "to": "/projects/evalkit/"},
+    {"label": "Usage guide", "to": "/projects/evalkit/usage/"},
+    {"label": "PyPI package", "href": "https://pypi.org/project/evalkit-core/"},
+    {"label": "GitHub", "href": "https://github.com/lanshi17/EvalKit"}
+  ]
+}

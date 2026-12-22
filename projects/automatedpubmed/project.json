@@ -1,0 +1,22 @@
+{
+  "key": "automatedpubmed",
+  "title": "AutomatedPubMed",
+  "description": "Entitlement-aware PubMed PDF retrieval over a real Chrome session, with search-to-download pipelines, sharded resumable runs, and an MCP server.",
+  "mark": "A",
+  "accent": "sky",
+  "order": 30,
+  "repo": "https://github.com/lanshi17/AutomatedPubMed",
+  "routeBasePath": "/projects/automatedpubmed",
+  "docPath": "projects/automatedpubmed/current",
+  "sidebarPath": "sidebars/automatedpubmed.js",
+  "links": [
+    {"label": "Usage guide", "to": "/projects/automatedpubmed/usage/"},
+    {"label": "README", "href": "https://github.com/lanshi17/AutomatedPubMed/blob/master/README.md"},
+    {"label": "GitHub", "href": "https://github.com/lanshi17/AutomatedPubMed"}
+  ],
+  "footerLinks": [
+    {"label": "Overview", "to": "/projects/automatedpubmed/"},
+    {"label": "使用指南", "to": "/projects/automatedpubmed/usage/"},
+    {"label": "GitHub", "href": "https://github.com/lanshi17/AutomatedPubMed"}
+  ]
+}

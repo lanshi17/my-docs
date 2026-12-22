@@ -85,67 +85,24 @@ const socialLinks = [
   },
 ];
 
-const projectColumns = [
-  {
-    title: 'EvalKit',
-    links: [
-      {label: 'Overview', to: '/projects/evalkit/'},
-      {label: 'Usage guide', to: '/projects/evalkit/usage/'},
-      {label: 'PyPI package', href: 'https://pypi.org/project/evalkit-core/'},
-      {label: 'GitHub', href: 'https://github.com/lanshi17/EvalKit'},
-    ],
-  },
-  {
-    title: 'Notification Hub',
-    links: [
-      {label: 'Overview', to: '/projects/notification-hub/'},
-      {label: '使用指南', to: '/projects/notification-hub/usage/'},
-      {label: 'Health check', href: 'https://notify.lanshi.dev/health'},
-      {label: 'GitHub', href: 'https://github.com/lanshi17/my_vps_infra'},
-    ],
-  },
-  {
-    title: 'AutomatedPubMed',
-    links: [
-      {label: 'Overview', to: '/projects/automatedpubmed/'},
-      {label: '使用指南', to: '/projects/automatedpubmed/usage/'},
-      {
-        label: 'GitHub',
-        href: 'https://github.com/lanshi17/AutomatedPubMed',
-      },
-    ],
-  },
-  {
-    title: 'lit-acquisition',
-    links: [
-      {label: 'Overview', to: '/projects/lit-acquisition/'},
-      {label: 'Usage guide', to: '/projects/lit-acquisition/usage/'},
-      {
-        label: 'PyPI package',
-        href: 'https://pypi.org/project/lit-acquisition/',
-      },
-      {label: 'GitHub', href: 'https://github.com/lanshi17/lit-acquisition'},
-    ],
-  },
-  {
-    title: 'dsh-pi',
-    links: [
-      {label: 'Overview', to: '/projects/dsh-pi/'},
-      {label: '使用指南', to: '/projects/dsh-pi/usage/'},
-      {label: '文档目录', to: '/projects/dsh-pi/directory/'},
-      {
-        label: 'npm package',
-        href: 'https://www.npmjs.com/package/@deepseek-harness-pi/dsh-pi',
-      },
-      {label: 'GitHub', href: 'https://github.com/lanshi17/dsh-pi'},
-    ],
-  },
+const defaultProjectLinks = (project) => [
+  {label: 'Overview', to: `${project.routeBasePath}/`},
+  ...(project.links ?? []),
 ];
 
 export default function Footer() {
   const {pathname} = useLocation();
   const {siteConfig} = useDocusaurusContext();
   const repository = resolveRepositoryUrl(siteConfig, pathname);
+  const projectColumns = (siteConfig.customFields?.projects ?? []).map(
+    (project) => ({
+      title: project.title,
+      links:
+        project.footerLinks && project.footerLinks.length > 0
+          ? project.footerLinks
+          : defaultProjectLinks(project),
+    }),
+  );
   return (
     <footer className="footer">
       <div className="footer__container">

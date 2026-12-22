@@ -1,0 +1,24 @@
+name: Sync docs to docs.lanshi.dev
+
+on:
+  push:
+    branches:
+      - master
+      - main
+    paths:
+      - 'site-docs/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sync-docs:
+    uses: lanshi17/my-docs/.github/workflows/sync-source-docs.yml@master
+    with:
+      source-dir: site-docs
+      # Optional overrides:
+      # project-key: my-project
+      # clean: true
+    secrets:
+      docs_repo_token: ${{ secrets.DOCS_REPO_TOKEN }}

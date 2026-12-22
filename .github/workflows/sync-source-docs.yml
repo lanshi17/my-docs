@@ -1,0 +1,177 @@
+name: Sync source docs
+
+on:
+  workflow_call:
+    inputs:
+      source-dir:
+        description: Directory in the source repository containing site-ready docs and optional project.json
+        required: false
+        type: string
+        default: site-docs
+      project-key:
+        description: Optional project key override (defaults to project.json.key or repository name)
+        required: false
+        type: string
+        default: ''
+      source-repository:
+        description: Source repository owner/name for workflow_dispatch runs (defaults to caller repository)
+        required: false
+        type: string
+        default: ''
+      source-ref:
+        description: Optional git ref to sync (defaults to the caller commit SHA)
+        required: false
+        type: string
+        default: ''
+      docs-repository:
+        description: Documentation site repository
+        required: false
+        type: string
+        default: lanshi17/my-docs
+      docs-branch:
+        description: Branch of the documentation site to push updates to
+        required: false
+        type: string
+        default: master
+      clean:
+        description: Remove docs files in the target project before copying
+        required: false
+        type: boolean
+        default: false
+    secrets:
+      docs_repo_token:
+        description: Token with contents write access to the documentation site repository
+        required: true
+      source_repo_token:
+        description: Optional token for reading a private source repository
+        required: false
+  workflow_dispatch:
+    inputs:
+      source-repository:
+        description: Source repository owner/name
+        required: true
+        type: string
+      source-dir:
+        description: Directory in the source repository containing site-ready docs and optional project.json
+        required: false
+        type: string
+        default: site-docs
+      source-ref:
+        description: Git ref to sync
+        required: false
+        type: string
+        default: master
+      project-key:
+        description: Optional project key override (defaults to project.json.key or repository name)
+        required: false
+        type: string
+        default: ''
+      docs-branch:
+        description: Branch of the documentation site to push updates to
+        required: false
+        type: string
+        default: master
+      clean:
+        description: Remove docs files in the target project before copying
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sync-source-docs-${{ inputs.docs-repository }}-${{ inputs.docs-branch }}
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Resolve source repository and ref
+        id: context
+        env:
+          SOURCE_REPOSITORY_INPUT: ${{ inputs.source-repository }}
+          SOURCE_REF_INPUT: ${{ inputs.source-ref }}
+        run: |
+          set -euo pipefail
+          source_repo="${SOURCE_REPOSITORY_INPUT:-${GITHUB_REPOSITORY}}"
+          if [[ -n "${SOURCE_REF_INPUT}" ]]; then
+            source_ref="${SOURCE_REF_INPUT}"
+          else
+            source_ref="${GITHUB_SHA}"
+          fi
+          echo "source_repository=${source_repo}" >> "$GITHUB_OUTPUT"
+          echo "source_ref=${source_ref}" >> "$GITHUB_OUTPUT"
+
+      - name: Checkout source repository
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ steps.context.outputs.source_repository }}
+          ref: ${{ steps.context.outputs.source_ref }}
+          token: ${{ secrets.source_repo_token || github.token }}
+          path: source
+          persist-credentials: false
+
+      - name: Checkout docs repository
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ inputs.docs-repository }}
+          ref: ${{ inputs.docs-branch }}
+          token: ${{ secrets.docs_repo_token || secrets.DOCS_REPO_TOKEN }}
+          path: docs-site
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: docs-site/package-lock.json
+
+      - name: Sync docs into site
+        id: sync
+        working-directory: docs-site
+        env:
+          SOURCE_REPOSITORY: ${{ steps.context.outputs.source_repository }}
+          SOURCE_DIR: ${{ github.workspace }}/source/${{ inputs.source-dir }}
+          PROJECT_KEY: ${{ inputs.project-key }}
+          CLEAN: ${{ inputs.clean }}
+        run: |
+          set -euo pipefail
+          args=(--source "$SOURCE_DIR" --source-repository "$SOURCE_REPOSITORY")
+          if [[ -n "$PROJECT_KEY" ]]; then
+            args+=(--project-key "$PROJECT_KEY")
+          fi
+          if [[ "$CLEAN" == "true" ]]; then
+            args+=(--clean)
+          fi
+          node scripts/sync-source-docs.mjs "${args[@]}"
+
+      - name: Validate docs build and tests
+        working-directory: docs-site
+        run: |
+          set -euo pipefail
+          npm ci
+          npm run build
+          npm test
+
+      - name: Commit and push docs update
+        working-directory: docs-site
+        env:
+          PROJECT_KEY: ${{ steps.sync.outputs.project_key }}
+          SOURCE_REPOSITORY: ${{ steps.context.outputs.source_repository }}
+          SOURCE_REF: ${{ steps.context.outputs.source_ref }}
+          DOCS_BRANCH: ${{ inputs.docs-branch }}
+        run: |
+          set -euo pipefail
+          git config user.name "docs-sync[bot]"
+          git config user.email "docs-sync-bot@users.noreply.github.com"
+          git add projects sidebars
+          if git diff --cached --quiet; then
+            echo "No documentation changes."
+            exit 0
+          fi
+          git commit -m "docs(${PROJECT_KEY}): sync from ${SOURCE_REPOSITORY}@${SOURCE_REF}"
+          git pull --rebase --autostash origin "$DOCS_BRANCH"
+          git push origin "HEAD:${DOCS_BRANCH}"

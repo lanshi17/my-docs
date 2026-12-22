@@ -1,5 +1,6 @@
 import Link from '@docusaurus/Link';
 import Layout from '@theme/Layout';
+import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import {openSearch} from '@site/src/components/DocSearch/DocSearchDialog';
 
 function SearchIcon() {
@@ -21,111 +22,28 @@ function SearchIcon() {
   );
 }
 
-const projects = [
-  {
-    name: 'EvalKit',
-    mark: 'E',
-    accent: 'indigo',
-    href: '/projects/evalkit/',
-    description:
-      'Reproducible AI evaluation with locked manifests, fail-closed verification, and zero-inference re-scoring.',
-    links: [
-      {label: 'Usage guide', to: '/projects/evalkit/usage/'},
-      {label: 'PyPI', href: 'https://pypi.org/project/evalkit-core/'},
-      {
-        label: 'SPEC',
-        href: 'https://github.com/lanshi17/EvalKit/blob/master/SPEC.md',
-      },
-      {
-        label: 'Architecture',
-        href: 'https://github.com/lanshi17/EvalKit/blob/master/docs/architecture/ARCH-001-evalkit-v1.md',
-      },
-      {label: 'GitHub', href: 'https://github.com/lanshi17/EvalKit'},
-    ],
-  },
-  {
-    name: 'Notification Hub',
-    mark: 'N',
-    accent: 'pink',
-    href: '/projects/notification-hub/',
-    description:
-      'Unified notification gateway with preset/level routing, WebSocket delivery, action links, and signed callbacks.',
-    links: [
-      {label: 'Usage guide', to: '/projects/notification-hub/usage/'},
-      {label: 'Health check', href: 'https://notify.lanshi.dev/health'},
-      {
-        label: 'GitHub',
-        href: 'https://github.com/lanshi17/my_vps_infra',
-      },
-    ],
-  },
-  {
-    name: 'AutomatedPubMed',
-    mark: 'A',
-    accent: 'sky',
-    href: '/projects/automatedpubmed/',
-    description:
-      'Entitlement-aware PubMed PDF retrieval over a real Chrome session, with search-to-download pipelines, sharded resumable runs, and an MCP server.',
-    links: [
-      {label: 'Usage guide', to: '/projects/automatedpubmed/usage/'},
-      {
-        label: 'README',
-        href: 'https://github.com/lanshi17/AutomatedPubMed/blob/master/README.md',
-      },
-      {
-        label: 'GitHub',
-        href: 'https://github.com/lanshi17/AutomatedPubMed',
-      },
-    ],
-  },
-  {
-    name: 'lit-acquisition',
-    mark: 'L',
-    accent: 'sunny',
-    href: '/projects/lit-acquisition/',
-    description:
-      'Multilingual biomedical literature acquisition across 18+ providers, with citation-graph traversal and an optional HTTP service.',
-    links: [
-      {label: 'Usage guide', to: '/projects/lit-acquisition/usage/'},
-      {label: 'PyPI', href: 'https://pypi.org/project/lit-acquisition/'},
-      {
-        label: 'README',
-        href: 'https://github.com/lanshi17/lit-acquisition/blob/master/README.md',
-      },
-      {
-        label: 'HTTP service',
-        href: 'https://github.com/lanshi17/lit-acquisition/blob/master/server/README.md',
-      },
-      {
-        label: 'GitHub',
-        href: 'https://github.com/lanshi17/lit-acquisition',
-      },
-    ],
-  },
-  {
-    name: 'dsh-pi',
-    mark: 'P',
-    accent: 'indigo',
-    href: '/projects/dsh-pi/',
-    description:
-      'Native fullscreen coding terminal and plugin for DeepSeek Harness: embedded previews, prompt prediction, provider catalog, orchestration, and Feishu task events.',
-    links: [
-      {label: 'Usage guide', to: '/projects/dsh-pi/usage/'},
-      {label: '文档目录', to: '/projects/dsh-pi/directory/'},
-      {
-        label: 'Live demos',
-        href: 'https://github.com/lanshi17/dsh-pi#live-demos',
-      },
-      {
-        label: 'npm',
-        href: 'https://www.npmjs.com/package/@deepseek-harness-pi/dsh-pi',
-      },
-      {label: 'GitHub', href: 'https://github.com/lanshi17/dsh-pi'},
-    ],
-  },
-];
+function formatProjectNames(names) {
+  if (names.length <= 1) {
+    return names.join('');
+  }
+  if (names.length === 2) {
+    return `${names[0]} and ${names[1]}`;
+  }
+  return `${names.slice(0, -1).join(', ')}, and ${names[names.length - 1]}`;
+}
 
 export default function Home() {
+  const {siteConfig} = useDocusaurusContext();
+  const projects = (siteConfig.customFields?.projects ?? []).map((project) => ({
+    name: project.title,
+    mark: project.mark,
+    accent: project.accent,
+    href: `${project.routeBasePath}/`,
+    description: project.description,
+    links: project.links ?? [],
+  }));
+  const projectNames = projects.map((project) => project.name);
+
   return (
     <Layout
       title="lanshi.dev Docs"
@@ -137,8 +55,7 @@ export default function Home() {
             <h1>Documentation for lanshi.dev projects</h1>
             <p className="docsHome__lead">
               Versioned guides and references for tools shipped under
-              lanshi.dev: EvalKit, lit-acquisition, Notification Hub,
-              AutomatedPubMed, and dsh-pi.
+              lanshi.dev: {formatProjectNames(projectNames)}.
             </p>
             <div className="docsHome__actions">
               <button
@@ -191,16 +108,18 @@ export default function Home() {
                     </Link>
                   </h3>
                   <p>{project.description}</p>
-                  <div className="projectRow__links">
-                    {project.links.map((link) => (
-                      <Link
-                        key={link.label}
-                        {...(link.to ? {to: link.to} : {href: link.href})}
-                      >
-                        {link.label}
-                      </Link>
-                    ))}
-                  </div>
+                  {project.links.length > 0 && (
+                    <div className="projectRow__links">
+                      {project.links.map((link) => (
+                        <Link
+                          key={link.label}
+                          {...(link.to ? {to: link.to} : {href: link.href})}
+                        >
+                          {link.label}
+                        </Link>
+                      ))}
+                    </div>
+                  )}
                 </div>
                 <Link className="pill pill--dark" to={project.href}>
                   Open docs

@@ -1,30 +1,28 @@
 // @ts-check
 
+const fs = require('node:fs');
+const path = require('node:path');
 const {lightTheme, darkTheme} = require('./src/utils/prismThemes');
+const {loadRegisteredProjects} = require('./scripts/project-registry.cjs');
 
-const docsProjects = [
-  {key: 'evalkit', title: 'EvalKit', routeBasePath: '/projects/evalkit'},
-  {
-    key: 'notification-hub',
-    title: 'Notification Hub',
-    routeBasePath: '/projects/notification-hub',
-  },
-  {
-    key: 'automatedpubmed',
-    title: 'AutomatedPubMed',
-    routeBasePath: '/projects/automatedpubmed',
-  },
-  {
-    key: 'lit-acquisition',
-    title: 'lit-acquisition',
-    routeBasePath: '/projects/lit-acquisition',
-  },
-  {
-    key: 'dsh-pi',
-    title: 'dsh-pi',
-    routeBasePath: '/projects/dsh-pi',
-  },
-];
+const projects = loadRegisteredProjects(__dirname);
+
+for (const project of projects) {
+  const sidebarPath = path.resolve(__dirname, project.sidebarPath);
+  if (!fs.existsSync(sidebarPath)) {
+    throw new Error(
+      `Missing sidebar for project "${project.key}": ${project.sidebarPath}. ` +
+        'Create it or run the docs sync workflow so a sidebar is generated.',
+    );
+  }
+}
+
+const docsProjects = projects.map((project) => ({
+  key: project.key,
+  title: project.title,
+  routeBasePath: project.routeBasePath,
+  path: project.docPath,
+}));
 
 /** @type {import('@docusaurus/types').Config} */
 const config = {
@@ -46,13 +44,12 @@ const config = {
   },
   customFields: {
     docsRepository: 'https://github.com/lanshi17/my-docs',
-    projectRepositories: {
-      evalkit: 'https://github.com/lanshi17/EvalKit',
-      'notification-hub': 'https://github.com/lanshi17/my_vps_infra',
-      automatedpubmed: 'https://github.com/lanshi17/AutomatedPubMed',
-      'lit-acquisition': 'https://github.com/lanshi17/lit-acquisition',
-      'dsh-pi': 'https://github.com/lanshi17/dsh-pi',
-    },
+    projects,
+    projectRepositories: Object.fromEntries(
+      projects
+        .filter((project) => project.repo)
+        .map((project) => [project.key, project.repo]),
+    ),
   },
   headTags: [
     {
@@ -90,51 +87,15 @@ const config = {
         projects: docsProjects,
       },
     ],
-    [
+    ...projects.map((project) => [
       '@docusaurus/plugin-content-docs',
       {
-        id: 'evalkit-current',
-        path: 'projects/evalkit/current',
-        routeBasePath: 'projects/evalkit',
-        sidebarPath: require.resolve('./sidebars/evalkit.js'),
+        id: `${project.key}-current`,
+        path: project.docPath,
+        routeBasePath: project.routeBasePath.replace(/^\/+/, ''),
+        sidebarPath: path.resolve(__dirname, project.sidebarPath),
       },
-    ],
-    [
-      '@docusaurus/plugin-content-docs',
-      {
-        id: 'notification-hub-current',
-        path: 'projects/notification-hub/current',
-        routeBasePath: 'projects/notification-hub',
-        sidebarPath: require.resolve('./sidebars/notification-hub.js'),
-      },
-    ],
-    [
-      '@docusaurus/plugin-content-docs',
-      {
-        id: 'automatedpubmed-current',
-        path: 'projects/automatedpubmed/current',
-        routeBasePath: 'projects/automatedpubmed',
-        sidebarPath: require.resolve('./sidebars/automatedpubmed.js'),
-      },
-    ],
-    [
-      '@docusaurus/plugin-content-docs',
-      {
-        id: 'lit-acquisition-current',
-        path: 'projects/lit-acquisition/current',
-        routeBasePath: 'projects/lit-acquisition',
-        sidebarPath: require.resolve('./sidebars/lit-acquisition.js'),
-      },
-    ],
-    [
-      '@docusaurus/plugin-content-docs',
-      {
-        id: 'dsh-pi-current',
-        path: 'projects/dsh-pi/current',
-        routeBasePath: 'projects/dsh-pi',
-        sidebarPath: require.resolve('./sidebars/dsh-pi.js'),
-      },
-    ],
+    ]),
   ],
   themeConfig: {
     colorMode: {
@@ -154,11 +115,10 @@ const config = {
         height: 28,
       },
       items: [
-        { to: '/projects/evalkit/', label: 'EvalKit' },
-        { to: '/projects/notification-hub/', label: 'Notification Hub' },
-        { to: '/projects/automatedpubmed/', label: 'AutomatedPubMed' },
-        { to: '/projects/lit-acquisition/', label: 'lit-acquisition' },
-        { to: '/projects/dsh-pi/', label: 'dsh-pi' },
+        ...projects.map((project) => ({
+          to: `${project.routeBasePath}/`,
+          label: project.title,
+        })),
         {
           type: 'custom-doc-search',
           position: 'right',

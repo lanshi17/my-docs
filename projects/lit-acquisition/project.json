@@ -1,0 +1,25 @@
+{
+  "key": "lit-acquisition",
+  "title": "lit-acquisition",
+  "description": "Multilingual biomedical literature acquisition across 18+ providers, with citation-graph traversal and an optional HTTP service.",
+  "mark": "L",
+  "accent": "sunny",
+  "order": 40,
+  "repo": "https://github.com/lanshi17/lit-acquisition",
+  "routeBasePath": "/projects/lit-acquisition",
+  "docPath": "projects/lit-acquisition/current",
+  "sidebarPath": "sidebars/lit-acquisition.js",
+  "links": [
+    {"label": "Usage guide", "to": "/projects/lit-acquisition/usage/"},
+    {"label": "PyPI", "href": "https://pypi.org/project/lit-acquisition/"},
+    {"label": "README", "href": "https://github.com/lanshi17/lit-acquisition/blob/master/README.md"},
+    {"label": "HTTP service", "href": "https://github.com/lanshi17/lit-acquisition/blob/master/server/README.md"},
+    {"label": "GitHub", "href": "https://github.com/lanshi17/lit-acquisition"}
+  ],
+  "footerLinks": [
+    {"label": "Overview", "to": "/projects/lit-acquisition/"},
+    {"label": "Usage guide", "to": "/projects/lit-acquisition/usage/"},
+    {"label": "PyPI package", "href": "https://pypi.org/project/lit-acquisition/"},
+    {"label": "GitHub", "href": "https://github.com/lanshi17/lit-acquisition"}
+  ]
+}

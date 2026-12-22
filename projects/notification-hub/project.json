@@ -1,0 +1,23 @@
+{
+  "key": "notification-hub",
+  "title": "Notification Hub",
+  "description": "Unified notification gateway with preset/level routing, WebSocket delivery, action links, and signed callbacks.",
+  "mark": "N",
+  "accent": "pink",
+  "order": 20,
+  "repo": "https://github.com/lanshi17/my_vps_infra",
+  "routeBasePath": "/projects/notification-hub",
+  "docPath": "projects/notification-hub/current",
+  "sidebarPath": "sidebars/notification-hub.js",
+  "links": [
+    {"label": "Usage guide", "to": "/projects/notification-hub/usage/"},
+    {"label": "Health check", "href": "https://notify.lanshi.dev/health"},
+    {"label": "GitHub", "href": "https://github.com/lanshi17/my_vps_infra"}
+  ],
+  "footerLinks": [
+    {"label": "Overview", "to": "/projects/notification-hub/"},
+    {"label": "使用指南", "to": "/projects/notification-hub/usage/"},
+    {"label": "Health check", "href": "https://notify.lanshi.dev/health"},
+    {"label": "GitHub", "href": "https://github.com/lanshi17/my_vps_infra"}
+  ]
+}
