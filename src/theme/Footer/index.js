@@ -85,13 +85,57 @@ const socialLinks = [
   },
 ];
 
+const projectColumns = [
+  {
+    title: 'EvalKit',
+    links: [
+      {label: 'Overview', to: '/projects/evalkit/'},
+      {label: 'Usage guide', to: '/projects/evalkit/usage/'},
+      {label: 'PyPI package', href: 'https://pypi.org/project/evalkit-core/'},
+      {label: 'GitHub', href: 'https://github.com/lanshi17/EvalKit'},
+    ],
+  },
+  {
+    title: 'Notification Hub',
+    links: [
+      {label: 'Overview', to: '/projects/notification-hub/'},
+      {label: '使用指南', to: '/projects/notification-hub/usage/'},
+      {label: 'Health check', href: 'https://notify.lanshi.dev/health'},
+      {label: 'GitHub', href: 'https://github.com/lanshi17/my_vps_infra'},
+    ],
+  },
+  {
+    title: 'AutomatedPubMed',
+    links: [
+      {label: 'Overview', to: '/projects/automatedpubmed/'},
+      {label: '使用指南', to: '/projects/automatedpubmed/usage/'},
+      {
+        label: 'GitHub',
+        href: 'https://github.com/lanshi17/AutomatedPubMed',
+      },
+    ],
+  },
+  {
+    title: 'lit-acquisition',
+    links: [
+      {label: 'Overview', to: '/projects/lit-acquisition/'},
+      {label: 'Usage guide', to: '/projects/lit-acquisition/usage/'},
+      {
+        label: 'PyPI package',
+        href: 'https://pypi.org/project/lit-acquisition/',
+      },
+      {label: 'GitHub', href: 'https://github.com/lanshi17/lit-acquisition'},
+    ],
+  },
+];
+
 export default function Footer() {
   const {pathname} = useLocation();
   const {siteConfig} = useDocusaurusContext();
   const repository = resolveRepositoryUrl(siteConfig, pathname);
   return (
     <footer className="footer">
-      <div className="container footer__container">
+      <div className="footer__container">
         <div className="footer__top">
           <div className="footer__brand">
             <Link className="footer__brandLink" to="/">
@@ -103,125 +147,74 @@ export default function Footer() {
               lanshi.dev.
             </p>
           </div>
-          <div className="footer__columns">
-            <div className="footer__col">
-              <div className="footer__title">Documentation</div>
+          <div className="footer__connect">
+            <h2 className="footer__title">Connect</h2>
+            <ul className="footer__socials clean-list">
+              {socialLinks.map((link) => (
+                <li key={link.label}>
+                  <a
+                    className={`footer__social footer__social--${link.brand}`}
+                    href={link.href}
+                    target={link.href.startsWith('mailto:') ? undefined : '_blank'}
+                    rel={
+                      link.href.startsWith('mailto:')
+                        ? undefined
+                        : 'noopener noreferrer'
+                    }
+                    aria-label={link.label}
+                    title={link.label}
+                  >
+                    {link.icon}
+                    <span>{link.label}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <nav className="footer__directory" aria-label="Project documentation">
+          {projectColumns.map((column) => (
+            <div className="footer__col" key={column.title}>
+              <h2 className="footer__title">{column.title}</h2>
               <ul className="footer__items clean-list">
-                <li>
-                  <Link className="footer__link-item" to="/projects/evalkit/">
-                    EvalKit overview
-                  </Link>
-                </li>
-                <li>
-                  <Link className="footer__link-item" to="/projects/evalkit/usage/">
-                    EvalKit usage guide
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    className="footer__link-item"
-                    href="https://pypi.org/project/evalkit-core/"
-                  >
-                    EvalKit on PyPI
-                  </Link>
-                </li>
-                <li>
-                  <Link className="footer__link-item" to="/projects/notification-hub/">
-                    Notification Hub overview
-                  </Link>
-                </li>
-                <li>
-                  <Link className="footer__link-item" to="/projects/notification-hub/usage/">
-                    Notification Hub 使用指南
-                  </Link>
-                </li>
-                <li>
-                  <Link className="footer__link-item" to="/projects/automatedpubmed/">
-                    AutomatedPubMed overview
-                  </Link>
-                </li>
-                <li>
-                  <Link className="footer__link-item" to="/projects/automatedpubmed/usage/">
-                    AutomatedPubMed 使用指南
-                  </Link>
-                </li>
-                <li>
-                  <Link className="footer__link-item" to="/projects/lit-acquisition/">
-                    lit-acquisition overview
-                  </Link>
-                </li>
-                <li>
-                  <Link className="footer__link-item" to="/projects/lit-acquisition/usage/">
-                    lit-acquisition usage guide
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    className="footer__link-item"
-                    href="https://pypi.org/project/lit-acquisition/"
-                  >
-                    lit-acquisition on PyPI
-                  </Link>
-                </li>
-              </ul>
-            </div>
-            <div className="footer__col">
-              <div className="footer__title">Repositories</div>
-              <ul className="footer__items clean-list">
-                <li>
-                  <Link className="footer__link-item" href={repository}>
-                    Current project
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    className="footer__link-item"
-                    href="https://github.com/lanshi17/my-docs"
-                  >
-                    docs.lanshi.dev source
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    className="footer__link-item"
-                    href="https://github.com/lanshi17"
-                  >
-                    GitHub profile
-                  </Link>
-                </li>
-              </ul>
-            </div>
-            <div className="footer__col">
-              <div className="footer__title">Connect</div>
-              <ul className="footer__socials clean-list">
-                {socialLinks.map((link) => (
+                {column.links.map((link) => (
                   <li key={link.label}>
-                    <a
-                      className={`footer__social footer__social--${link.brand}`}
-                      href={link.href}
-                      target={link.href.startsWith('mailto:') ? undefined : '_blank'}
-                      rel={
-                        link.href.startsWith('mailto:')
-                          ? undefined
-                          : 'noopener noreferrer'
-                      }
-                      aria-label={link.label}
-                      title={link.label}
+                    <Link
+                      className="footer__link-item"
+                      {...(link.to ? {to: link.to} : {href: link.href})}
                     >
-                      {link.icon}
-                      <span>{link.label}</span>
-                    </a>
+                      {link.label}
+                    </Link>
                   </li>
                 ))}
               </ul>
             </div>
-          </div>
-        </div>
+          ))}
+        </nav>
+
         <div className="footer__bottom">
           <div className="footer__copyright">
             Copyright © {new Date().getFullYear()} lanshi.dev · Ruri Ichigyo
           </div>
-          <div className="footer__meta">Built with Docusaurus</div>
+          <div className="footer__meta">
+            <Link className="footer__metaLink" href={repository}>
+              Current project
+            </Link>
+            <Link
+              className="footer__metaLink"
+              href="https://github.com/lanshi17/my-docs"
+            >
+              Docs source
+            </Link>
+            <Link
+              className="footer__metaLink"
+              href="https://github.com/lanshi17"
+            >
+              GitHub profile
+            </Link>
+            <span>{`Built with Docusaurus`}</span>
+          </div>
         </div>
       </div>
     </footer>

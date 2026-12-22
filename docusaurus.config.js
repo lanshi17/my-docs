@@ -1,5 +1,26 @@
 // @ts-check
 
+const {lightTheme, darkTheme} = require('./src/utils/prismThemes');
+
+const docsProjects = [
+  {key: 'evalkit', title: 'EvalKit', routeBasePath: '/projects/evalkit'},
+  {
+    key: 'notification-hub',
+    title: 'Notification Hub',
+    routeBasePath: '/projects/notification-hub',
+  },
+  {
+    key: 'automatedpubmed',
+    title: 'AutomatedPubMed',
+    routeBasePath: '/projects/automatedpubmed',
+  },
+  {
+    key: 'lit-acquisition',
+    title: 'lit-acquisition',
+    routeBasePath: '/projects/lit-acquisition',
+  },
+];
+
 /** @type {import('@docusaurus/types').Config} */
 const config = {
   title: 'lanshi.dev Docs',
@@ -58,6 +79,12 @@ const config = {
   ],
   plugins: [
     [
+      require.resolve('./plugins/doc-search'),
+      {
+        projects: docsProjects,
+      },
+    ],
+    [
       '@docusaurus/plugin-content-docs',
       {
         id: 'evalkit-current',
@@ -98,6 +125,10 @@ const config = {
     colorMode: {
       respectPrefersColorScheme: true,
     },
+    prism: {
+      theme: lightTheme,
+      darkTheme,
+    },
     navbar: {
       title: 'lanshi.dev Docs',
       logo: {
@@ -112,6 +143,10 @@ const config = {
         { to: '/projects/notification-hub/', label: 'Notification Hub' },
         { to: '/projects/automatedpubmed/', label: 'AutomatedPubMed' },
         { to: '/projects/lit-acquisition/', label: 'lit-acquisition' },
+        {
+          type: 'custom-doc-search',
+          position: 'right',
+        },
         {
           type: 'custom-project-github',
           label: 'GitHub',

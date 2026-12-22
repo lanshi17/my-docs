@@ -44,4 +44,7 @@ Vercel session or `VERCEL_TOKEN`.
 2. Add a `@docusaurus/plugin-content-docs` entry in `docusaurus.config.js` with
    `path` and `routeBasePath: "projects/<project>"` (or
    `projects/<project>/<version>`).
-3. Add navigation links where appropriate and run `npm run build`.
+3. Add the project to `docsProjects` in `docusaurus.config.js` so the local
+   search index (Ctrl/Cmd+K) includes its docs, and add navigation links where
+   appropriate.
+4. Run `npm run build`.
