@@ -65,7 +65,7 @@ function cleanBodyLine(line) {
   return stripInlineMarkdown(cleaned);
 }
 
-function parseDocument({source, project, routeBasePath, fileName}) {
+function parseDocument({source, project, routeBasePath, fileName, relativePath}) {
   const {frontMatter, body} = readFrontMatter(source);
   const slugger = new GithubSlugger();
   const sections = [];
@@ -138,11 +138,12 @@ function parseDocument({source, project, routeBasePath, fileName}) {
     pageTitle = frontMatter.title || path.basename(fileName, path.extname(fileName));
   }
 
-  const rawSlug =
-    frontMatter.slug ||
-    (path.basename(fileName, path.extname(fileName)) === 'index'
-      ? '/'
-      : path.basename(fileName, path.extname(fileName)));
+  const normalizedRelativePath = (relativePath || fileName)
+    .replace(/\\/g, '/')
+    .replace(/^\/+/, '');
+  const relativeWithoutExt = normalizedRelativePath.replace(/\.mdx?$/, '');
+  const defaultSlug = relativeWithoutExt.replace(/(^|\/)index$/, '');
+  const rawSlug = frontMatter.slug ?? defaultSlug;
   const normalizedBase = routeBasePath.replace(/\/+$/, '');
   const normalizedSlug = rawSlug.replace(/^\/+|\/+$/g, '');
   const href = `${normalizedBase}/${normalizedSlug}${normalizedSlug ? '/' : ''}`;
@@ -187,12 +188,17 @@ module.exports = function docSearchPlugin(context, options) {
         const routeBasePath = project.routeBasePath || `/projects/${project.key}`;
         for (const filePath of listMarkdownFiles(docsDir)) {
           const source = fs.readFileSync(filePath, 'utf8');
+          const relativePath = path
+            .relative(docsDir, filePath)
+            .split(path.sep)
+            .join('/');
           pages.push(
             parseDocument({
               source,
               project,
               routeBasePath,
               fileName: path.basename(filePath),
+              relativePath,
             }),
           );
         }
