@@ -154,11 +154,19 @@ test('parseDocument falls back to filename slugs and frontmatter titles', () => 
     routeBasePath: '/projects/fixture/',
     fileName: 'usage.md',
   });
+  const nestedPage = parseDocument({
+    source,
+    project,
+    routeBasePath: '/projects/fixture/',
+    fileName: 'quickstart.md',
+    relativePath: 'usage/quickstart.md',
+  });
 
   assert.equal(indexPage.href, '/projects/fixture/');
   assert.equal(indexPage.title, 'Fallback title');
   assert.equal(usagePage.href, '/projects/fixture/usage/');
   assert.equal(usagePage.title, 'Fallback title');
+  assert.equal(nestedPage.href, '/projects/fixture/usage/quickstart/');
 });
 
 test('search index covers every registered project document', async () => {
@@ -206,18 +214,20 @@ test('search index covers every registered project document', async () => {
 
 test('search index keeps inline-code heading anchors stable', async () => {
   const {pages} = await loadRealPages();
-  const evalUsage = pages.find(
-    (page) => page.project === 'evalkit' && page.href === '/projects/evalkit/usage/',
+  const evalRagPlugin = pages.find(
+    (page) =>
+      page.project === 'evalkit' &&
+      page.href === '/projects/evalkit/usage/rag-qa-plugin/',
   );
   const litUsage = pages.find(
     (page) =>
       page.project === 'lit-acquisition' &&
       page.href === '/projects/lit-acquisition/usage/',
   );
-  assert.ok(evalUsage);
+  assert.ok(evalRagPlugin);
   assert.ok(litUsage);
 
-  const judgeSection = evalUsage.sections.find(
+  const judgeSection = evalRagPlugin.sections.find(
     (section) => section.heading === '5.3 注入 Judge 与 judge_config',
   );
   assert.ok(judgeSection, 'judge_config heading is indexed');
