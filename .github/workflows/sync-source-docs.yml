@@ -78,7 +78,7 @@ on:
         default: false
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: sync-source-docs-${{ inputs.docs-repository }}-${{ inputs.docs-branch }}
@@ -119,7 +119,7 @@ jobs:
         with:
           repository: ${{ inputs.docs-repository }}
           ref: ${{ inputs.docs-branch }}
-          token: ${{ secrets.docs_repo_token || secrets.DOCS_REPO_TOKEN }}
+          token: ${{ secrets.docs_repo_token || secrets.DOCS_REPO_TOKEN || github.token }}
           path: docs-site
 
       - name: Setup Node.js
