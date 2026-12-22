@@ -22,7 +22,13 @@ routes.
 npm install
 npm run start
 npm run build
+npm test
 ```
+
+`npm test` checks the local search index parser and verifies that every
+registered project document is indexed. When `build/` exists, it also
+validates every generated search route and heading anchor against the built
+HTML.
 
 ## Vercel
 

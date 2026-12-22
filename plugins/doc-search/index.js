@@ -205,3 +205,7 @@ module.exports = function docSearchPlugin(context, options) {
     },
   };
 };
+
+module.exports.parseDocument = parseDocument;
+module.exports.stripInlineMarkdown = stripInlineMarkdown;
+module.exports.readFrontMatter = readFrontMatter;
