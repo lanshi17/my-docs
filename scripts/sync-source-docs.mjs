@@ -8,11 +8,11 @@ const {KEY_PATTERN, normalizeProject, normalizeRouteBasePath} = require('./proje
 function parseArgs(argv) {
   const args = {};
   for (let i = 0; i < argv.length; i += 1) {
-    const token = argv[i];
-    if (!token.startsWith('--')) {
+    const arg = argv[i];
+    if (!arg.startsWith('--')) {
       continue;
     }
-    const name = token.slice(2);
+    const name = arg.slice(2);
     const next = argv[i + 1];
     if (next && !next.startsWith('--')) {
       args[name] = next;
